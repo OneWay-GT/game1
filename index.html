@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Кібер-Бункер — 2D Top-Down Шутер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+        <div class="hud-box">
+            <div class="hud-label">Рахунок / Хвиля</div>
+            <div class="hud-value"><span id="score-val">0</span> <span class="wave-tag">ХВИЛЯ <span id="wave-val">1</span></span></div>
+        </div>
+
+        <div class="hud-box">
+            <div class="hud-label">Здоров'я / Щит</div>
+            <div class="bar-wrap"><div id="hp-bar"></div></div>
+            <div class="shield-sub" id="shield-val">Щит: 0</div>
+        </div>
+
+        <div class="hud-box" style="text-align: right;">
+            <div class="hud-label" id="weapon-name">ШТУРМОВА ГВИНТІВКА</div>
+            <div class="hud-value ammo-val" id="ammo-val">24 / 24</div>
+        </div>
+    </div>
+
+    <div id="boss-hud" class="hidden">
+        <div id="boss-name">БОС СЕКТОРА</div>
+        <div id="boss-bar-wrap">
+            <div id="boss-hp-bar"></div>
+        </div>
+    </div>
+
+    <div id="active-buffs"></div>
+
+    <div id="start-screen" class="overlay">
+        <h1>Кібер-Бункер</h1>
+        <p class="subtitle">Зачищай великий бункер від дронів і штурмовиків, збирай бусти, використовуй перегородки як укриття та перемагай босів кожні 3 хвилі.</p>
+        <div class="controls-grid">
+            <div><span class="key">WASD</span> або <span class="key">Стрілки</span> — Рух</div>
+            <div><span class="key">Миша</span> — Приціл 360°</div>
+            <div><span class="key">ЛКМ</span> — Постріл</div>
+            <div><span class="key">R</span> — Перезарядка</div>
+        </div>
+        <button id="start-btn" class="main-btn">У Бій</button>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden">
+        <h1 class="danger-title">Оперативник Вибув</h1>
+        <p class="subtitle">
+            Фінальний рахунок: <strong id="final-score" style="color: #00f0ff; font-size: 22px;">0</strong><br>
+            Знищено цілей: <strong id="final-kills" style="color: #facc15;">0</strong>
+        </p>
+        <button id="restart-btn" class="main-btn">Спробувати Ще</button>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
